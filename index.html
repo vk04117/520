@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>致我的宝贝</title>
+<style>
+* {margin: 0;padding: 0;box-sizing: border-box;}
+body {
+    width: 100vw;
+    height: 100vh;
+    overflow: hidden;
+    background: url('https://picsum.photos/id/1048/1920/1080') no-repeat center;
+    background-size: cover;
+    font-family: "微软雅黑", sans-serif;
+    color: #fff;
+    text-shadow: 0 0 8px rgba(255, 105, 180, 0.8);
+}
+.heart {
+    position: absolute;
+    color: #ff69b4;
+    font-size: 20px;
+    animation: fall linear infinite;
+    opacity: 0.8;
+}
+@keyframes fall {
+    0% {transform: translateY(-10vh) rotate(0deg);opacity: 1;}
+    100% {transform: translateY(110vh) rotate(360deg);opacity: 0;}
+}
+.container {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    text-align: center;
+    background: rgba(0,0,0,0.4);
+    padding: 40px;
+    border-radius: 20px;
+    backdrop-filter: blur(5px);
+}
+h1 {font-size: 42px;margin-bottom: 20px;color: #ff87b8;}
+p {font-size: 20px;line-height: 2em;margin: 10px 0;}
+</style>
+</head>
+<body>
+<!-- 动态爱心 -->
+<script>
+function createHeart() {
+    const heart = document.createElement('div');
+    heart.className = 'heart';
+    heart.innerHTML = '❤';
+    heart.style.left = Math.random() * 100 + 'vw';
+    heart.style.animationDuration = Math.random() * 3 + 5 + 's';
+    heart.style.fontSize = Math.random() * 20 + 15 + 'px';
+    document.body.appendChild(heart);
+    setTimeout(() => heart.remove(), 8000);
+}
+setInterval(createHeart, 300);
+</script>
+
+<!-- 表白内容 -->
+<div class="container">
+    <h1>致我最爱的宝贝陈瑜 ❤</h1>
+    <p>遇见你，是我此生最大的幸运</p>
+    <p>喜欢你，是藏不住的满心欢喜</p>
+    <p>往后余生，三餐四季，皆是你</p>
+    <p>爱你，永远不变 💗</p>
+</div>
+
+<!-- 背景音乐（自动播放） -->
+<audio autoplay loop preload="auto">
+    <source src="https://cdn.jsdelivr.net/gh/metowolf/Meting@master/dist/player.mp3" type="audio/mp3">
+
+</body>
+</html>
